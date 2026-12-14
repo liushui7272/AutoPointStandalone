@@ -16,7 +16,7 @@ dotnet publish .\AutoPointStandalone.csproj -c Release -r win-x64 --self-contain
 
 发布目录需要与 `engine` 目录一起分发。`engine` 内的 Python 运行时为嵌入式运行时；程序不要求用户另装 Python。若需要单文件发布，可后续将引擎目录作为随附资源解包，避免大体积数值库重复展开。
 
-算法依赖原项目随附的 Python 运行时、NumPy、SciPy 和 Pillow。发布前应将各依赖的许可证一并放入 `THIRD_PARTY_NOTICES`。
+算法依赖随项目提供的 Python 运行时、NumPy、SciPy 和 Pillow。对应许可证与版权信息见 `THIRD_PARTY_NOTICES.md` 及各依赖目录内保留的原始许可证文件。
 
 
 ## Live2D 源码与格式边界

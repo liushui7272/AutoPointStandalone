@@ -79,10 +79,10 @@ internal sealed class MainForm : Form
     {
         var root = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(12), ColumnCount = 1, RowCount = 6 };
         root.RowStyles.Add(new RowStyle(SizeType.Absolute, 78));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 36));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 26));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 210));
-        root.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
+        root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        root.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         root.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         Controls.Add(root);
         root.Controls.Add(dropTarget, 0, 0);
@@ -107,15 +107,36 @@ internal sealed class MainForm : Form
 
     private Control BuildSettings()
     {
-        var settings = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
-        settings.RowStyles.Add(new RowStyle(SizeType.Absolute, 78));
-        settings.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        var settings = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            ColumnCount = 1,
+            RowCount = 2
+        };
+        settings.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        settings.RowStyles.Add(new RowStyle(SizeType.AutoSize));
 
-        var normal = new GroupBox { Text = "普通图层", Dock = DockStyle.Fill, Padding = new Padding(8) };
-        var normalRows = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 4, RowCount = 2 };
+        var normal = new GroupBox
+        {
+            Text = "普通图层",
+            Dock = DockStyle.Fill,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            Padding = new Padding(8)
+        };
+        var normalRows = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            ColumnCount = 4,
+            RowCount = 2
+        };
         for (var i = 0; i < 4; i++) normalRows.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
-        normalRows.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
-        normalRows.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+        normalRows.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        normalRows.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         normalRows.Controls.Add(Field("内部密度", density, "×"), 0, 0);
         normalRows.Controls.Add(Field("内外圈密度", ringDensity, "×"), 1, 0);
         normalRows.Controls.Add(CheckField(pinOuter, outerMargin, "px"), 0, 1);
@@ -125,11 +146,25 @@ internal sealed class MainForm : Form
         normal.Controls.Add(normalRows);
         settings.Controls.Add(normal, 0, 0);
 
-        var stroke = new GroupBox { Text = "线稿图层（细笔画 / 封闭线稿）", Dock = DockStyle.Fill, Padding = new Padding(8) };
-        var strokeRows = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 5, RowCount = 2 };
+        var stroke = new GroupBox
+        {
+            Text = "线稿图层（细笔画 / 封闭线稿）",
+            Dock = DockStyle.Fill,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            Padding = new Padding(8)
+        };
+        var strokeRows = new TableLayoutPanel
+        {
+            Dock = DockStyle.Fill,
+            AutoSize = true,
+            AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            ColumnCount = 5,
+            RowCount = 2
+        };
         for (var i = 0; i < 5; i++) strokeRows.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 20));
-        strokeRows.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
-        strokeRows.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
+        strokeRows.RowStyles.Add(new RowStyle(SizeType.AutoSize));
+        strokeRows.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         strokeRows.Controls.Add(strokeAuto, 0, 0);
         strokeRows.Controls.Add(Field("细笔画密度", strokeSpacing, "px"), 1, 0);
         strokeRows.Controls.Add(Field("封闭线稿密度", closedSpacing, "px"), 2, 0);
@@ -147,7 +182,7 @@ internal sealed class MainForm : Form
 
     private static Control Field(string label, TextBox box, string unit)
     {
-        var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.LeftToRight, WrapContents = false, AutoSize = false, Padding = new Padding(2, 5, 0, 0) };
+        var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.LeftToRight, WrapContents = false, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(2, 5, 0, 0) };
         panel.Controls.Add(new Label { Text = label, AutoSize = true, Margin = new Padding(0, 5, 5, 0) });
         panel.Controls.Add(box);
         if (unit.Length > 0) panel.Controls.Add(new Label { Text = unit, AutoSize = true, Margin = new Padding(4, 5, 0, 0) });
@@ -156,7 +191,7 @@ internal sealed class MainForm : Form
 
     private static Control CheckField(CheckBox check, TextBox box, string unit)
     {
-        var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.LeftToRight, WrapContents = false, AutoSize = false, Padding = new Padding(2, 5, 0, 0) };
+        var panel = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.LeftToRight, WrapContents = false, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Padding = new Padding(2, 5, 0, 0) };
         panel.Controls.Add(check);
         panel.Controls.Add(box);
         panel.Controls.Add(new Label { Text = unit, AutoSize = true, Margin = new Padding(4, 5, 0, 0) });

@@ -7,6 +7,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>自动布点</AssemblyName>
+    <Version>1.0.1</Version>
+    <FileVersion>1.0.1</FileVersion>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <RootNamespace>AutoPointStandalone</RootNamespace>
   </PropertyGroup>

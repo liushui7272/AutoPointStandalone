@@ -1,0 +1,11 @@
+# .NET build output
+bin/
+obj/
+
+# Python generated files
+**/__pycache__/
+*.py[cod]
+
+# Dependency test suites are not used by the application
+engine/.pylibs/**/tests/
+engine/.pylibs/**/test/

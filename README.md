@@ -17,6 +17,8 @@ dotnet publish .\AutoPointStandalone.csproj -c Release -r win-x64 --self-contain
 发布目录需要与 `engine` 目录一起分发。`engine` 内的 Python 运行时为嵌入式运行时；程序不要求用户另装 Python。若需要单文件发布，可后续将引擎目录作为随附资源解包，避免大体积数值库重复展开。
 
 算法依赖随项目提供的 Python 运行时、NumPy、SciPy 和 Pillow。对应许可证与版权信息见 `THIRD_PARTY_NOTICES.md` 及各依赖目录内保留的原始许可证文件。
+## 使用方法
+在文件中双击自动布点.exe后将未布点的.cmo3文件放入工具中，先点击自动扫描，这一步会检测你的文件中有哪几种类型的图层，再弹出的窗口中全新，然后关闭该窗口点击开始布点。等待大约1-2分钟后会弹出完成提示框。
 
 <img width="801" height="920" alt="image" src="https://github.com/user-attachments/assets/2a1dd0e1-00bb-4922-8a25-c1c610bbbd2b" />
 

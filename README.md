@@ -18,6 +18,10 @@ dotnet publish .\AutoPointStandalone.csproj -c Release -r win-x64 --self-contain
 
 算法依赖随项目提供的 Python 运行时、NumPy、SciPy 和 Pillow。对应许可证与版权信息见 `THIRD_PARTY_NOTICES.md` 及各依赖目录内保留的原始许可证文件。
 
+<img width="801" height="920" alt="image" src="https://github.com/user-attachments/assets/2a1dd0e1-00bb-4922-8a25-c1c610bbbd2b" />
+
+<img width="1254" height="804" alt="image" src="https://github.com/user-attachments/assets/8cc9caac-46d6-42bc-b682-97856a3133d7" />
+
 
 ## Live2D 源码与格式边界
 
